@@ -25,7 +25,7 @@ namespace HYDRA.Presentacion
         {
             dgvCatalogoProductos.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(13, 17, 23);
             dgvCatalogoProductos.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(0, 229, 255);
-            dgvCatalogoProductos.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            dgvCatalogoProductos.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             dgvCatalogoProductos.DefaultCellStyle.BackColor = Color.FromArgb(30, 39, 50);
             dgvCatalogoProductos.DefaultCellStyle.ForeColor = Color.White;
             dgvCatalogoProductos.DefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 150, 136);
@@ -48,6 +48,7 @@ namespace HYDRA.Presentacion
             nudPrecioCosto.Value = 150.00M;
             nudStockMinimo.Value = 5;
             cmbEstatusProducto.SelectedIndex = 0;
+            txtDescripcion.Clear();
             btnGuardarProducto.Text = "Guardar Producto";
             txtNombreProducto.Focus();
         }
@@ -89,6 +90,7 @@ namespace HYDRA.Presentacion
                     Categoria = cmbCategoria.Text.Trim(),
                     PrecioCosto = nudPrecioCosto.Value,
                     StockMinimo = Convert.ToInt32(nudStockMinimo.Value),
+                    Descripcion = txtDescripcion.Text.Trim(),
                     EstatusProducto = cmbEstatusProducto.SelectedItem.ToString()
                 };
 
@@ -125,6 +127,7 @@ namespace HYDRA.Presentacion
                 lblModoEdicion.Text = $"Modo: Editando Producto ID #{_idProductoSeleccionado}";
                 txtNombreProducto.Text = fila.Cells["Producto"].Value.ToString();
                 cmbCategoria.Text = fila.Cells["Categoría"].Value.ToString();
+                txtDescripcion.Text = fila.Cells["Descripción"].Value?.ToString() ?? string.Empty;
                 nudPrecioCosto.Value = Convert.ToDecimal(fila.Cells["Precio Costo"].Value);
                 nudStockMinimo.Value = Convert.ToDecimal(fila.Cells["Stock Mínimo"].Value);
                 cmbEstatusProducto.SelectedItem = fila.Cells["Estatus"].Value.ToString();
@@ -146,12 +149,12 @@ namespace HYDRA.Presentacion
                 {
                     e.CellStyle.BackColor = Color.FromArgb(183, 28, 28);
                     e.CellStyle.ForeColor = Color.White;
-                    e.CellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+                    e.CellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
                 }
                 else
                 {
                     e.CellStyle.ForeColor = Color.FromArgb(105, 240, 174);
-                    e.CellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+                    e.CellStyle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
                 }
             }
         }

@@ -16,6 +16,8 @@
         private System.Windows.Forms.NumericUpDown nudStockMinimo;
         private System.Windows.Forms.Label lblEstatus;
         private System.Windows.Forms.ComboBox cmbEstatusProducto;
+        private System.Windows.Forms.Label lblDescripcion;
+        private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Button btnGuardarProducto;
         private System.Windows.Forms.Button btnNuevoLimpiar;
         private System.Windows.Forms.Label lblMensajeCatalogo;
@@ -49,6 +51,8 @@
             this.nudStockMinimo = new System.Windows.Forms.NumericUpDown();
             this.lblEstatus = new System.Windows.Forms.Label();
             this.cmbEstatusProducto = new System.Windows.Forms.ComboBox();
+            this.lblDescripcion = new System.Windows.Forms.Label();
+            this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.btnGuardarProducto = new System.Windows.Forms.Button();
             this.btnNuevoLimpiar = new System.Windows.Forms.Button();
             this.lblMensajeCatalogo = new System.Windows.Forms.Label();
@@ -70,6 +74,8 @@
             this.pnlFormulario.Controls.Add(this.lblMensajeCatalogo);
             this.pnlFormulario.Controls.Add(this.btnNuevoLimpiar);
             this.pnlFormulario.Controls.Add(this.btnGuardarProducto);
+            this.pnlFormulario.Controls.Add(this.txtDescripcion);
+            this.pnlFormulario.Controls.Add(this.lblDescripcion);
             this.pnlFormulario.Controls.Add(this.cmbEstatusProducto);
             this.pnlFormulario.Controls.Add(this.lblEstatus);
             this.pnlFormulario.Controls.Add(this.nudStockMinimo);
@@ -91,66 +97,71 @@
             this.lblTituloModulo.AutoSize = true;
             this.lblTituloModulo.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblTituloModulo.ForeColor = System.Drawing.Color.FromArgb(0, 229, 255);
-            this.lblTituloModulo.Location = new System.Drawing.Point(15, 10);
+            this.lblTituloModulo.Location = new System.Drawing.Point(15, 8);
             this.lblTituloModulo.Name = "lblTituloModulo";
             this.lblTituloModulo.Text = "CATÁLOGO MAESTRO DE PRODUCTOS";
 
             // lblModoEdicion
             this.lblModoEdicion.AutoSize = true;
-            this.lblModoEdicion.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblModoEdicion.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblModoEdicion.ForeColor = System.Drawing.Color.FromArgb(105, 240, 174);
-            this.lblModoEdicion.Location = new System.Drawing.Point(15, 40);
+            this.lblModoEdicion.Location = new System.Drawing.Point(15, 36);
             this.lblModoEdicion.Name = "lblModoEdicion";
             this.lblModoEdicion.Text = "Modo: Nuevo Producto";
 
             // lblNombre
             this.lblNombre.AutoSize = true;
-            this.lblNombre.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblNombre.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblNombre.ForeColor = System.Drawing.Color.White;
-            this.lblNombre.Location = new System.Drawing.Point(15, 68);
+            this.lblNombre.Location = new System.Drawing.Point(15, 60);
             this.lblNombre.Name = "lblNombre";
             this.lblNombre.Text = "Nombre del Producto:";
 
             // txtNombreProducto
             this.txtNombreProducto.BackColor = System.Drawing.Color.FromArgb(13, 17, 23);
             this.txtNombreProducto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtNombreProducto.Font = new System.Drawing.Font("Segoe UI", 14F);
+            this.txtNombreProducto.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.txtNombreProducto.ForeColor = System.Drawing.Color.White;
-            this.txtNombreProducto.Location = new System.Drawing.Point(15, 92);
+            this.txtNombreProducto.Location = new System.Drawing.Point(15, 82);
             this.txtNombreProducto.MaxLength = 100;
             this.txtNombreProducto.Name = "txtNombreProducto";
-            this.txtNombreProducto.Size = new System.Drawing.Size(440, 32);
+            this.txtNombreProducto.Size = new System.Drawing.Size(440, 30);
 
             // lblCategoria
             this.lblCategoria.AutoSize = true;
-            this.lblCategoria.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblCategoria.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblCategoria.ForeColor = System.Drawing.Color.White;
-            this.lblCategoria.Location = new System.Drawing.Point(15, 132);
+            this.lblCategoria.Location = new System.Drawing.Point(15, 118);
             this.lblCategoria.Name = "lblCategoria";
-            this.lblCategoria.Text = "Categoría:";
+            this.lblCategoria.Text = "Categoría (Selecciona o escribe una nueva):";
 
             // cmbCategoria
             this.cmbCategoria.BackColor = System.Drawing.Color.FromArgb(30, 39, 50);
             this.cmbCategoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbCategoria.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.cmbCategoria.Font = new System.Drawing.Font("Segoe UI", 12.5F);
             this.cmbCategoria.ForeColor = System.Drawing.Color.White;
             this.cmbCategoria.Items.AddRange(new object[] {
                 "Electrónica",
                 "Hogar y Cocina",
                 "Ferretería y Herramientas",
-                "Accesorios",
+                "Papelería y Oficina",
+                "Belleza y Cuidado Personal",
+                "Juguetes y Novedades",
+                "Accesorios y Moda",
+                "Temporada y Decoración",
+                "Mascotas",
                 "General"
             });
-            this.cmbCategoria.Location = new System.Drawing.Point(15, 156);
+            this.cmbCategoria.Location = new System.Drawing.Point(15, 140);
             this.cmbCategoria.MaxLength = 50;
             this.cmbCategoria.Name = "cmbCategoria";
-            this.cmbCategoria.Size = new System.Drawing.Size(440, 31);
+            this.cmbCategoria.Size = new System.Drawing.Size(440, 29);
 
             // lblPrecioCosto
             this.lblPrecioCosto.AutoSize = true;
-            this.lblPrecioCosto.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblPrecioCosto.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblPrecioCosto.ForeColor = System.Drawing.Color.White;
-            this.lblPrecioCosto.Location = new System.Drawing.Point(15, 196);
+            this.lblPrecioCosto.Location = new System.Drawing.Point(15, 176);
             this.lblPrecioCosto.Name = "lblPrecioCosto";
             this.lblPrecioCosto.Text = "Precio Costo ($):";
 
@@ -158,41 +169,41 @@
             this.nudPrecioCosto.BackColor = System.Drawing.Color.FromArgb(30, 39, 50);
             this.nudPrecioCosto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.nudPrecioCosto.DecimalPlaces = 2;
-            this.nudPrecioCosto.Font = new System.Drawing.Font("Segoe UI", 14F);
+            this.nudPrecioCosto.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.nudPrecioCosto.ForeColor = System.Drawing.Color.White;
             this.nudPrecioCosto.Increment = new decimal(new int[] { 10, 0, 0, 0 });
-            this.nudPrecioCosto.Location = new System.Drawing.Point(15, 220);
+            this.nudPrecioCosto.Location = new System.Drawing.Point(15, 198);
             this.nudPrecioCosto.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             this.nudPrecioCosto.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
             this.nudPrecioCosto.Name = "nudPrecioCosto";
-            this.nudPrecioCosto.Size = new System.Drawing.Size(140, 32);
+            this.nudPrecioCosto.Size = new System.Drawing.Size(140, 30);
             this.nudPrecioCosto.Value = new decimal(new int[] { 150, 0, 0, 0 });
 
             // lblStockMinimo
             this.lblStockMinimo.AutoSize = true;
-            this.lblStockMinimo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblStockMinimo.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblStockMinimo.ForeColor = System.Drawing.Color.White;
-            this.lblStockMinimo.Location = new System.Drawing.Point(168, 196);
+            this.lblStockMinimo.Location = new System.Drawing.Point(168, 176);
             this.lblStockMinimo.Name = "lblStockMinimo";
             this.lblStockMinimo.Text = "Stock Mín.:";
 
             // nudStockMinimo
             this.nudStockMinimo.BackColor = System.Drawing.Color.FromArgb(30, 39, 50);
             this.nudStockMinimo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.nudStockMinimo.Font = new System.Drawing.Font("Segoe UI", 14F);
+            this.nudStockMinimo.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.nudStockMinimo.ForeColor = System.Drawing.Color.White;
-            this.nudStockMinimo.Location = new System.Drawing.Point(168, 220);
+            this.nudStockMinimo.Location = new System.Drawing.Point(168, 198);
             this.nudStockMinimo.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this.nudStockMinimo.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.nudStockMinimo.Name = "nudStockMinimo";
-            this.nudStockMinimo.Size = new System.Drawing.Size(125, 32);
+            this.nudStockMinimo.Size = new System.Drawing.Size(125, 30);
             this.nudStockMinimo.Value = new decimal(new int[] { 5, 0, 0, 0 });
 
             // lblEstatus
             this.lblEstatus.AutoSize = true;
-            this.lblEstatus.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblEstatus.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblEstatus.ForeColor = System.Drawing.Color.White;
-            this.lblEstatus.Location = new System.Drawing.Point(306, 196);
+            this.lblEstatus.Location = new System.Drawing.Point(306, 176);
             this.lblEstatus.Name = "lblEstatus";
             this.lblEstatus.Text = "Estatus:";
 
@@ -200,23 +211,42 @@
             this.cmbEstatusProducto.BackColor = System.Drawing.Color.FromArgb(30, 39, 50);
             this.cmbEstatusProducto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbEstatusProducto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cmbEstatusProducto.Font = new System.Drawing.Font("Segoe UI", 13F);
+            this.cmbEstatusProducto.Font = new System.Drawing.Font("Segoe UI", 12.5F);
             this.cmbEstatusProducto.ForeColor = System.Drawing.Color.White;
             this.cmbEstatusProducto.Items.AddRange(new object[] { "Activo", "Inactivo" });
-            this.cmbEstatusProducto.Location = new System.Drawing.Point(306, 220);
+            this.cmbEstatusProducto.Location = new System.Drawing.Point(306, 198);
             this.cmbEstatusProducto.Name = "cmbEstatusProducto";
-            this.cmbEstatusProducto.Size = new System.Drawing.Size(149, 31);
+            this.cmbEstatusProducto.Size = new System.Drawing.Size(149, 29);
+
+            // lblDescripcion
+            this.lblDescripcion.AutoSize = true;
+            this.lblDescripcion.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblDescripcion.ForeColor = System.Drawing.Color.White;
+            this.lblDescripcion.Location = new System.Drawing.Point(15, 236);
+            this.lblDescripcion.Name = "lblDescripcion";
+            this.lblDescripcion.Text = "Descripción (Tamaño, color, variantes):";
+
+            // txtDescripcion
+            this.txtDescripcion.BackColor = System.Drawing.Color.FromArgb(13, 17, 23);
+            this.txtDescripcion.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtDescripcion.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtDescripcion.ForeColor = System.Drawing.Color.White;
+            this.txtDescripcion.Location = new System.Drawing.Point(15, 258);
+            this.txtDescripcion.MaxLength = 250;
+            this.txtDescripcion.Multiline = true;
+            this.txtDescripcion.Name = "txtDescripcion";
+            this.txtDescripcion.Size = new System.Drawing.Size(440, 56);
 
             // btnGuardarProducto
             this.btnGuardarProducto.BackColor = System.Drawing.Color.FromArgb(0, 150, 136);
             this.btnGuardarProducto.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGuardarProducto.FlatAppearance.BorderSize = 0;
             this.btnGuardarProducto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGuardarProducto.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.btnGuardarProducto.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnGuardarProducto.ForeColor = System.Drawing.Color.White;
-            this.btnGuardarProducto.Location = new System.Drawing.Point(15, 268);
+            this.btnGuardarProducto.Location = new System.Drawing.Point(15, 324);
             this.btnGuardarProducto.Name = "btnGuardarProducto";
-            this.btnGuardarProducto.Size = new System.Drawing.Size(440, 52);
+            this.btnGuardarProducto.Size = new System.Drawing.Size(440, 46);
             this.btnGuardarProducto.Text = "Guardar Producto";
             this.btnGuardarProducto.UseVisualStyleBackColor = false;
             this.btnGuardarProducto.Click += new System.EventHandler(this.btnGuardarProducto_Click);
@@ -226,21 +256,21 @@
             this.btnNuevoLimpiar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNuevoLimpiar.FlatAppearance.BorderSize = 0;
             this.btnNuevoLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNuevoLimpiar.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.btnNuevoLimpiar.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.btnNuevoLimpiar.ForeColor = System.Drawing.Color.White;
-            this.btnNuevoLimpiar.Location = new System.Drawing.Point(15, 330);
+            this.btnNuevoLimpiar.Location = new System.Drawing.Point(15, 378);
             this.btnNuevoLimpiar.Name = "btnNuevoLimpiar";
-            this.btnNuevoLimpiar.Size = new System.Drawing.Size(440, 42);
+            this.btnNuevoLimpiar.Size = new System.Drawing.Size(440, 38);
             this.btnNuevoLimpiar.Text = "Limpiar / Nuevo Producto";
             this.btnNuevoLimpiar.UseVisualStyleBackColor = false;
             this.btnNuevoLimpiar.Click += new System.EventHandler(this.btnNuevoLimpiar_Click);
 
             // lblMensajeCatalogo
-            this.lblMensajeCatalogo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblMensajeCatalogo.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblMensajeCatalogo.ForeColor = System.Drawing.Color.FromArgb(105, 240, 174);
-            this.lblMensajeCatalogo.Location = new System.Drawing.Point(15, 382);
+            this.lblMensajeCatalogo.Location = new System.Drawing.Point(15, 424);
             this.lblMensajeCatalogo.Name = "lblMensajeCatalogo";
-            this.lblMensajeCatalogo.Size = new System.Drawing.Size(440, 130);
+            this.lblMensajeCatalogo.Size = new System.Drawing.Size(440, 92);
             this.lblMensajeCatalogo.Text = "";
 
             // pnlListado
@@ -287,7 +317,7 @@
             this.dgvCatalogoProductos.ColumnHeadersHeight = 38;
             this.dgvCatalogoProductos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvCatalogoProductos.EnableHeadersVisualStyles = false;
-            this.dgvCatalogoProductos.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.dgvCatalogoProductos.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             this.dgvCatalogoProductos.Location = new System.Drawing.Point(18, 58);
             this.dgvCatalogoProductos.Name = "dgvCatalogoProductos";
             this.dgvCatalogoProductos.ReadOnly = true;

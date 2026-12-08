@@ -16,12 +16,16 @@ namespace HYDRA.Datos
                     p.id_producto AS [ID],
                     p.nombre_producto AS [Producto],
                     p.categoria AS [Categoría],
+                    ISNULL(p.descripcion, '') AS [Descripción],
                     p.precio_costo AS [Precio Costo],
                     p.stock_minimo AS [Stock Mínimo],
                     ISNULL((SELECT COUNT(*) FROM CAJA c WHERE c.id_producto = p.id_producto AND c.estatus = 'Bodega'), 0) AS [Cajas en Bodega],
                     p.estatus_producto AS [Estatus]
                 FROM PRODUCTO p
-                WHERE (@filtro = '' OR p.nombre_producto LIKE '%' + @filtro + '%' OR p.categoria LIKE '%' + @filtro + '%')
+                WHERE (@filtro = '' 
+                       OR p.nombre_producto LIKE '%' + @filtro + '%' 
+                       OR p.categoria LIKE '%' + @filtro + '%'
+                       OR ISNULL(p.descripcion, '') LIKE '%' + @filtro + '%')
                 ORDER BY 
                     CASE WHEN p.estatus_producto = 'Activo' THEN 0 ELSE 1 END,
                     p.nombre_producto ASC;";
@@ -58,16 +62,21 @@ namespace HYDRA.Datos
                         throw new InvalidOperationException($"Ya existe un producto registrado como '{producto.NombreProducto.Trim()}'.");
                 }
 
+                object valorDescripcion = string.IsNullOrWhiteSpace(producto.Descripcion)
+                    ? (object)DBNull.Value
+                    : producto.Descripcion.Trim();
+
                 if (producto.IdProducto == 0)
                 {
-                    string sqlInsert = @"INSERT INTO PRODUCTO (nombre_producto, categoria, precio_costo, stock_minimo, estatus_producto)
-                                         VALUES (@nombre, @categoria, @precioCosto, @stockMinimo, @estatus);";
+                    string sqlInsert = @"INSERT INTO PRODUCTO (nombre_producto, categoria, stock_minimo, precio_costo, descripcion, estatus_producto)
+                                         VALUES (@nombre, @categoria, @stockMinimo, @precioCosto, @descripcion, @estatus);";
                     using (SqlCommand cmdIns = new SqlCommand(sqlInsert, conn))
                     {
                         cmdIns.Parameters.AddWithValue("@nombre", producto.NombreProducto.Trim());
                         cmdIns.Parameters.AddWithValue("@categoria", producto.Categoria.Trim());
-                        cmdIns.Parameters.AddWithValue("@precioCosto", producto.PrecioCosto);
                         cmdIns.Parameters.AddWithValue("@stockMinimo", producto.StockMinimo);
+                        cmdIns.Parameters.AddWithValue("@precioCosto", producto.PrecioCosto);
+                        cmdIns.Parameters.AddWithValue("@descripcion", valorDescripcion);
                         cmdIns.Parameters.AddWithValue("@estatus", producto.EstatusProducto);
                         cmdIns.ExecuteNonQuery();
                     }
@@ -92,16 +101,18 @@ namespace HYDRA.Datos
                     string sqlUpdate = @"UPDATE PRODUCTO 
                                          SET nombre_producto = @nombre,
                                              categoria = @categoria,
-                                             precio_costo = @precioCosto,
                                              stock_minimo = @stockMinimo,
+                                             precio_costo = @precioCosto,
+                                             descripcion = @descripcion,
                                              estatus_producto = @estatus
                                          WHERE id_producto = @id;";
                     using (SqlCommand cmdUpd = new SqlCommand(sqlUpdate, conn))
                     {
                         cmdUpd.Parameters.AddWithValue("@nombre", producto.NombreProducto.Trim());
                         cmdUpd.Parameters.AddWithValue("@categoria", producto.Categoria.Trim());
-                        cmdUpd.Parameters.AddWithValue("@precioCosto", producto.PrecioCosto);
                         cmdUpd.Parameters.AddWithValue("@stockMinimo", producto.StockMinimo);
+                        cmdUpd.Parameters.AddWithValue("@precioCosto", producto.PrecioCosto);
+                        cmdUpd.Parameters.AddWithValue("@descripcion", valorDescripcion);
                         cmdUpd.Parameters.AddWithValue("@estatus", producto.EstatusProducto);
                         cmdUpd.Parameters.AddWithValue("@id", producto.IdProducto);
                         cmdUpd.ExecuteNonQuery();
